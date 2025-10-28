@@ -1,0 +1,51 @@
+version: "3.9"
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: fms-mssql
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Your_strong_Password1
+    ports:
+      - "14333:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "Your_strong_Password1", "-Q", "SELECT 1", "-No", "-C"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./server-dotnet
+    container_name: fms-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Default=Server=mssql,1433;Database=FactoryTrack;User Id=sa;Password=Your_strong_Password1;TrustServerCertificate=True;
+      - Jwt__Issuer=FactoryTrack
+      - Jwt__Audience=FactoryTrackClients
+      - Jwt__Key=super_secret_dev_key_change_me
+    depends_on:
+      mssql:
+        condition: service_healthy
+    ports:
+      - "5000:8080"
+
+  client:
+    build:
+      context: ./client-electron
+      dockerfile: Dockerfile.dev
+    container_name: fms-client-web
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    ports:
+      - "5173:5173"
+    command: ["npm","run","dev:renderer"]
+    volumes:
+      - ./client-electron:/app
+    depends_on:
+      - api
+
+volumes:
+  mssql-data:

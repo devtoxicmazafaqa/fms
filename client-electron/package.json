@@ -1,0 +1,44 @@
+{
+  "name": "factorytrack-client",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently --success=first -k \"vite --host --port 5173\" \"cross-env TS_NODE_EXPERIMENTAL_SPECIFIER_RESOLUTION=node ts-node-esm src/main/main.ts\"",
+    "dev:renderer": "vite --host --port 5173",
+    "build": "vite build && tsup src/main/main.ts --format cjs --out-dir dist/main --dts false --external better-sqlite3",
+    "dist:win": "npm run build && electron-builder -w",
+    "dist:deb": "npm run build && electron-builder -l deb",
+    "test": "vitest run",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "@microsoft/signalr": "^8.0.0",
+    "axios": "^1.7.2",
+    "concurrently": "^9.0.0",
+    "electron-store": "^8.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^9.6.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.6",
+    "@testing-library/react": "^16.0.0",
+    "@types/node": "^20.12.12",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.3.1",
+    "cross-env": "^10.1.0",
+    "electron": "^31.3.0",
+    "electron-builder": "^24.13.3",
+    "ts-node": "^10.9.2",
+    "tsup": "^8.2.4",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.1",
+    "vitest": "^2.0.5"
+  }
+}

@@ -1,0 +1,118 @@
+# ======================================
+# ⚡ NODE / REACT / ELECTRON
+# ======================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+
+# Build / Distribution folders
+dist/
+build/
+out/
+release/
+temp/
+.tmp/
+.cache/
+coverage/
+
+# Electron build artifacts and binaries
+*.exe
+*.dll
+*.so
+*.dmg
+*.deb
+*.AppImage
+
+# Electron packager output
+/dist-electron/
+release-builds/
+app-builds/
+installer/
+
+# Don't commit large binaries from Electron
+client-electron/node_modules/
+client-electron/out/
+client-electron/dist/
+client-electron/release/
+client-electron/electron-builder.yml
+
+# ======================================
+# ⚙️ TYPESCRIPT
+# ======================================
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+
+# ======================================
+# 🧠 REACT
+# ======================================
+*.map
+.cache/
+.eslintcache
+
+# ======================================
+# 🧱 C# / .NET (Backend)
+# ======================================
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vs/
+*.dbmdl
+*.log
+*.bak
+
+# NuGet
+*.nupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+
+# Publish output
+/wwwroot/
+*.publish.xml
+
+# ======================================
+# ⚙️ ENVIRONMENT CONFIGS
+# ======================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ======================================
+# 🧰 IDEs and OS
+# ======================================
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# ======================================
+# 🪣 LOGS / TEMP FILES
+# ======================================
+logs/
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# ======================================
+# 🚫 MISC
+# ======================================
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
