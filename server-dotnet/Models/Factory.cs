@@ -1,12 +1,4 @@
-using System.Collections.Generic;
-
-namespace FactoryTrack.Api.Models
-{
-    public class Factory
-    {
-        public int Id { get; set; }
-        public string Name { get; set; } = string.Empty;
-
-        public virtual ICollection<Product> Products { get; set; } = new HashSet<Product>();
-    }
-}
+// Legacy Factory model removed during consolidation.
+// Models are now consolidated in `server-dotnet/Models/Entities.cs` under
+// the `FactoryTrack.Api.Models` namespace. This file is kept as a marker but
+// intentionally contains no types to avoid duplicate definitions.

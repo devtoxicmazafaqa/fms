@@ -1,8 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-// Only import the correct Product class, and ensure there is only one Product class in FactoryTrack.Api.Models
-using Models = FactoryTrack.Api.Models;
+// Only import the correct Product class from this assembly's Models namespace
+// Use the global:: qualifier to ensure we reference the types defined in this project
+using Models = global::FactoryTrack.Api.Models;
 
 namespace FactoryTrack.Api.Data
 {
