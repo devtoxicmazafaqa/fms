@@ -1,17 +1,5 @@
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
+// Legacy Product model removed during consolidation.
+// Models are now consolidated in `server-dotnet/Models/Entities.cs` under
+// the `FactoryTrack.Api.Models` namespace. This file is kept as a marker but
+// intentionally contains no types to avoid duplicate definitions.
 
-namespace FactoryTrack.Api.Models
-{
-    public class Product
-    {
-        public int Id { get; set; }
-        public string Name { get; set; } = string.Empty;
-
-        [ForeignKey(nameof(Factory))]
-        public int FactoryId { get; set; }
-
-        public virtual Factory Factory { get; set; } = null!;
-        public virtual ICollection<Stage> Stages { get; set; } = new HashSet<Stage>();
-    }
-}

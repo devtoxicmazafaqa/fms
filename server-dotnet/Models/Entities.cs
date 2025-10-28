@@ -7,12 +7,17 @@ public class Factory
     public int Id { get; set; }
     [MaxLength(200)] public string Name { get; set; } = "";
     [MaxLength(300)] public string? Location { get; set; }
+    public ICollection<Product> Products { get; set; } = new List<Product>();
 }
 
 public class Product
 {
     public int Id { get; set; }
     [MaxLength(200)] public string Name { get; set; } = "";
+    // Link to factory that owns this product
+    public int FactoryId { get; set; }
+    public Factory? Factory { get; set; }
+
     public ICollection<ProductStage> Stages { get; set; } = new List<ProductStage>();
 }
 
